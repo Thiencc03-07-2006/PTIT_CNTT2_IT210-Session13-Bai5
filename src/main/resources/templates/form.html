@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Thêm đơn thuốc</title>
+    </head>
+    <body>
+
+        <h2>Thêm đơn thuốc</h2>
+
+        <form th:action="@{/prescriptions/save}" th:object="${prescription}" method="post">
+            <div>
+                <label>Ngày</label>
+                <input type="date" th:field="*{date}" required/>
+            </div>
+
+            <div>
+                <label>Bệnh nhân</label>
+                <select th:field="*{patient.id}" required>
+                    <option value="">-- Chọn bệnh nhân --</option>
+                    <option th:each="p : ${patients}"
+                            th:value="${p.id}"
+                            th:text="${p.name}">
+                    </option>
+                </select>
+            </div>
+
+            <div>
+                <label>Thuốc</label>
+                <select name="medicineId" required>
+                    <option value="">-- Chọn thuốc --</option>
+                    <option th:each="m : ${medicines}"
+                            th:value="${m.id}"
+                            th:text="${m.name}">
+                    </option>
+                </select>
+            </div>
+
+            <div>
+                <label>Số lượng</label>
+                <input type="number" name="quantity" min="1" required/>
+            </div>
+
+            <br/>
+
+            <button type="submit">Lưu</button>
+        </form>
+
+    </body>
+</html>
